@@ -1,0 +1,30 @@
+% taubench_airline/tool-calling: median prompt (k tokens) by step
+\def\datatau{(1,2.73) (2,4.23) (3,3.57) (4,4.00) (5,4.89) (6,5.20) (7,5.40) (8,5.80) (9,6.11) (10,6.41) (11,6.67) (12,6.84) (13,7.23) (14,7.44) (15,7.70) (16,7.95) (17,8.17) (18,8.10) (19,8.34) (20,8.74) (21,9.05) (22,9.07) (23,9.34) (24,9.95) (25,10.11) (26,10.01) (27,10.15)}
+% swebench_verified_mini/generalist: median prompt (k tokens) by step
+\def\dataswe{(1,1.77) (2,4.05) (3,4.63) (4,5.23) (5,6.03) (6,4.10) (7,7.68) (8,8.42) (9,9.19) (10,10.15) (11,7.29) (12,11.79) (13,12.55) (14,13.80) (15,14.92) (16,10.35) (17,16.54) (18,17.52) (19,19.87) (20,20.18) (21,13.42) (22,21.21) (23,22.07) (24,21.85) (25,23.33) (26,15.71) (27,26.36) (28,27.20) (29,29.87) (30,31.39)}
+% assistantbench/generalist: median prompt (k tokens) by step
+\def\dataweb{(1,1.40) (2,3.62) (3,4.40) (4,5.34) (5,6.48) (6,5.22) (7,8.64) (8,10.00) (9,11.79) (10,13.08) (11,10.31) (12,14.06) (13,15.05) (14,17.34) (15,18.03) (16,13.74) (17,20.19) (18,20.81) (19,22.62)}
+% scicode/tool-calling: median prompt (k tokens) by step
+\def\datascitool{(1,1.39) (2,3.74) (3,4.63) (4,5.39) (5,3.36) (6,7.49) (7,8.32) (8,7.56) (9,0.53) (10,1.86) (11,4.30) (12,5.50) (13,6.30) (14,4.59) (15,8.96) (16,9.78) (17,9.15) (18,0.67) (19,2.52) (20,4.97) (21,6.17) (22,7.23) (23,6.01) (24,10.51) (25,11.33) (26,11.14) (27,0.72) (28,3.12) (29,5.50) (30,6.47)}
+% scicode/generalist: median prompt (k tokens) by step
+\def\datascigen{(1,1.79) (2,4.25) (3,5.20) (4,5.87) (5,6.25) (6,4.59) (7,5.97) (8,5.83) (9,6.23) (10,6.55) (11,6.05) (12,6.39) (13,6.32) (14,6.70) (15,6.98) (16,7.12) (17,8.09) (18,7.63) (19,7.22) (20,7.34) (21,7.13) (22,7.20) (23,7.75) (24,7.95) (25,8.18) (26,7.33) (27,8.24) (28,9.05) (29,8.10) (30,7.59)}
+% scicode/zero-shot: median prompt (k tokens) by step
+\def\datascizero{(1,0.53) (2,1.04) (3,1.64) (4,2.25) (5,2.69) (6,3.37) (7,4.04) (8,4.79) (9,5.21) (10,5.37) (11,5.76) (12,6.55) (13,9.26) (14,10.09)}
+% assistantbench/generalist: (cost per task USD, accuracy %)
+% models: claude-3.7-sonnet/default, claude-3.7-sonnet/high, claude-opus-4.1/default, deepseek-r1/default, deepseek-v3/default, gemini-2.0-flash/default, gpt-4.1/default, o3/default, o4-mini/high, o4-mini/low
+\def\ptsassistantbenchgeneralist{(0.2943,18.0) (0.3201,28.8) (3.2869,26.5) (0.7405,17.9) (0.1206,37.5) (0.0426,14.4) (0.3283,29.0) (0.9373,31.1) (0.2678,24.8) (0.0639,16.0)}
+% scicode/generalist: (cost per task USD, accuracy %)
+% models: claude-3.7-sonnet/default, gpt-4.1/default, o3/default
+\def\ptsscicodegeneralist{(0.9292,3.1) (1.1364,1.5) (4.4845,6.2)}
+% scicode/tool-calling: (cost per task USD, accuracy %)
+% models: claude-3.7-sonnet/default, claude-3.7-sonnet/high, deepseek-v3/default, gemini-2.0-flash/default, gpt-4.1/default, o3/default, o4-mini/default, o4-mini/high, o4-mini/low
+\def\ptsscicodetoolcalling{(2.9448,3.1) (3.1442,4.6) (0.8017,0.0) (0.0804,1.5) (1.0675,1.5) (8.5472,9.2) (0.8594,3.1) (1.0185,4.6) (0.7123,4.6)}
+% scicode/zero-shot: (cost per task USD, accuracy %)
+% models: claude-3.7-sonnet/default, claude-3.7-sonnet/high, deepseek-r1/default, deepseek-v3/default, gemini-2.0-flash/default, gpt-4.1/default, o3/default, o4-mini/default, o4-mini/high, o4-mini/low
+\def\ptsscicodezeroshot{(0.0785,0.0) (0.0768,3.1) (0.1412,0.0) (0.0122,3.1) (0.0019,1.5) (0.0434,6.2) (0.4641,4.6) (0.0419,6.2) (0.0826,6.2) (0.0268,9.2)}
+% swebench_verified_mini/generalist: (cost per task USD, accuracy %)
+% models: claude-3.7-sonnet/default, deepseek-v3/default, gpt-4.1/default, o4-mini/high, gpt-5/default
+\def\ptsswebenchverifiedminigeneralist{(2.3486,26.0) (0.6033,10.0) (1.0359,2.0) (0.6404,2.0) (0.9017,14.0)}
+% taubench_airline/tool-calling: (cost per task USD, accuracy %)
+% models: claude-3.7-sonnet/default, claude-3.7-sonnet/high, claude-opus-4.1/default, claude-opus-4.1/high, deepseek-r1/default, deepseek-v3/default, gemini-2.0-flash/default, gpt-4.1/default, gpt-5/default, o3/default, o4-mini/high, o4-mini/low
+\def\ptstaubenchairlinetoolcalling{(0.3089,44.0) (0.6389,52.0) (1.3957,50.0) (2.9995,52.0) (0.0179,36.0) (0.0166,44.0) (0.0062,28.0) (0.1635,36.0) (0.3633,48.0) (0.6447,54.0) (0.1676,56.0) (0.0903,36.0)}
