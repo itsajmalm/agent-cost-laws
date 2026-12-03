@@ -136,8 +136,10 @@ Disk use: about 3.5 GB of zips in `cache/raw`, plus 11 MB of extracted rows. Raw
 ## 8. Reproducibility
 
 - The pipeline is deterministic: runs are read in sorted order and the bootstrap seed is fixed.
-- Running `python run.py` from a fresh clone reproduces `results/` exactly (checked before release).
-- It was tested with Python 3.13, pandas 2.3, numpy 2.5, cryptography 46 and huggingface_hub 0.35.
+- Outputs are written with LF line endings and read back with exact float round-trips, so they are byte-identical across operating systems and pandas versions.
+- Running `python run.py` from a fresh clone reproduces `results/` byte for byte, and `git status` stays clean.
+- Tested with Python 3.13, pandas 2.3 and 3.1, numpy 2.5, cryptography 46 and huggingface_hub 0.35.
+- Use `--runs` for a smaller run list. If a subset has no comparable pairs, `escalation.csv` is empty.
 
 ## 9. Limitations
 

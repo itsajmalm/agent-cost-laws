@@ -12,6 +12,8 @@ import pandas as pd
 from .paths import RESULTS
 
 EFFORT_ORDER = {'low': 0, 'default': 1, 'high': 2}
+COLUMNS = ['kind', 'bench', 'model', 'frm', 'to', 'acc_from', 'acc_to', 'cost_from', 'cost_to',
+           'p_ratio', 'c_ratio', 'tok_ratio', 'eta_up']
 
 
 def _pair(kind, a, b):
@@ -27,7 +29,7 @@ def _pair(kind, a, b):
 
 
 def main():
-    runs = pd.read_csv(os.path.join(RESULTS, 'runs.csv'))
+    runs = pd.read_csv(os.path.join(RESULTS, 'runs.csv'), float_precision='round_trip')
     rows = []
     sc = runs[runs.bench == 'scicode']
     for _, a in sc[sc.scaffold == 'zero-shot'].iterrows():
@@ -36,6 +38,6 @@ def main():
     for _, d in runs.groupby(['bench', 'scaffold', 'model']):
         d = d.assign(o=d.effort.map(EFFORT_ORDER)).sort_values('o')
         rows += [_pair('effort', d.iloc[i], d.iloc[i + 1]) for i in range(len(d) - 1)]
-    esc = pd.DataFrame([r for r in rows if r])
-    esc.to_csv(os.path.join(RESULTS, 'escalation.csv'), index=False)
+    esc = pd.DataFrame([r for r in rows if r], columns=COLUMNS)  # columns kept even with no pairs
+    esc.to_csv(os.path.join(RESULTS, 'escalation.csv'), index=False, lineterminator='\n')
     return esc

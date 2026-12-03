@@ -60,7 +60,7 @@ def load():
         p = os.path.join(ROWS, run + '.csv')
         if not os.path.exists(p):
             continue
-        df = pd.read_csv(p, dtype={'task_id': str})
+        df = pd.read_csv(p, dtype={'task_id': str}, float_precision='round_trip')
         if df.empty:
             continue
         cfg = m.get('config') or {}
@@ -254,7 +254,7 @@ def main(verbose=False):
                                                 med_err_flat=('err_flat', 'median'), med_bias_flat=('bias_flat', 'median')).reset_index()
     for name, df in [('tasks', tasks), ('fits', fits), ('exponents', expo), ('counterfactual', cf), ('runs', runs),
                      ('heldout', ho), ('heldout_summary', hos), ('global_form', gf)]:
-        df.to_csv(os.path.join(OUT, name + '.csv'), index=False)
+        df.to_csv(os.path.join(OUT, name + '.csv'), index=False, lineterminator='\n')
 
     summ = {'n_runs': int(runs.shape[0]), 'n_trajectories': int(tasks.shape[0]),
             'n_agent_calls': int(a.shape[0]), 'n_all_calls': int(calls.shape[0]),
@@ -269,7 +269,7 @@ def main(verbose=False):
                        median_r2_step=d['r2_step'].median(), r2_total=r2_tot,
                        median_rel_err=rel_err.median(), monotone=d['monotone_frac'].median(),
                        growth_ratio=(d['P_last'] / d['P_first']).median()))
-    eq = pd.DataFrame(eq); eq.to_csv(os.path.join(OUT, 'eq2_fit.csv'), index=False)
+    eq = pd.DataFrame(eq); eq.to_csv(os.path.join(OUT, 'eq2_fit.csv'), index=False, lineterminator='\n')
     # counterfactual savings per benchmark
     cs = []
     for key, d in cf.groupby(['bench', 'scaffold']):
@@ -280,11 +280,11 @@ def main(verbose=False):
         row['cache_read_frac'] = d['cache_read'].sum() / base
         row['ideal_cacheable_frac'] = 1 - d['new_tokens'].sum() / base
         cs.append(row)
-    cs = pd.DataFrame(cs); cs.to_csv(os.path.join(OUT, 'counterfactual_summary.csv'), index=False)
+    cs = pd.DataFrame(cs); cs.to_csv(os.path.join(OUT, 'counterfactual_summary.csv'), index=False, lineterminator='\n')
     summ['eq2'] = eq.to_dict('records'); summ['counterfactual'] = cs.to_dict('records')
     summ['exponents'] = expo.to_dict('records')
     summ['heldout'] = hos.to_dict('records'); summ['global_form'] = gf.to_dict('records')
-    with open(os.path.join(OUT, 'summary.json'), 'w') as f:
+    with open(os.path.join(OUT, 'summary.json'), 'w', newline='\n') as f:
         json.dump(summ, f, indent=1, default=float)
     if verbose:
         pd.set_option('display.width', 250); pd.set_option('display.max_columns', 30)

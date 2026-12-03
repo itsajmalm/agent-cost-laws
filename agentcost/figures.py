@@ -16,7 +16,7 @@ MAX_STEP, MIN_TRAJ = 30, 20
 def main():
     _, calls = analyze.load()
     a = analyze.agent_calls(calls)
-    runs = pd.read_csv(os.path.join(RESULTS, 'runs.csv'))
+    runs = pd.read_csv(os.path.join(RESULTS, 'runs.csv'), float_precision='round_trip')
     lines = []
     # (a) median prompt size (k tokens) by step, steps reached by >= MIN_TRAJ trajectories
     for (b, s), nm in SERIES.items():
@@ -34,6 +34,6 @@ def main():
         models = ', '.join(f'{m}/{e}' for m, e in zip(d.model, d.effort))
         name = b.replace('_', '') + s.replace('-', '')
         lines.append(f'% {b}/{s}: (cost per task USD, accuracy %)\n% models: {models}\n\\def\\pts{name}{{{coords}}}')
-    with open(os.path.join(RESULTS, 'figure_data.tex'), 'w', encoding='utf8') as f:
+    with open(os.path.join(RESULTS, 'figure_data.tex'), 'w', encoding='utf8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
     return len(lines)
